@@ -543,7 +543,7 @@ def ctc_beam_search_decoding_batch(probs_split: List[List[List[float]]],
 class BeamSearchDecoder:
     def __init__(self, conf_path, vocab_list, blank_id=0):
         # 读取数据增强配置文件
-        with open(conf_path, 'r', encoding='utf-8') as f:
+        with open(conf_path, 'r', encoding='ansi') as f:
             decoder_configs = yaml.load(f.read(), Loader=yaml.FullLoader)
         print_arguments(configs=decoder_configs, title='集束搜索解码器参数')
         self.configs = dict_to_object(decoder_configs)
